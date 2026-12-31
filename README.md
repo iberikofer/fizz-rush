@@ -76,26 +76,28 @@ Since the game relies on the SFML library, you need to download it for local com
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/your-username/fizz-rush.git
+   git clone https://github.com/iberikofer/fizz-rush.git
    cd fizz-rush
    ```
 
 2. **Download & Setup SFML 3.0.2:**
 
    - Download [SFML 3.0.2 for MinGW](https://www.sfml-dev.org/download/sfml/3.0.2/) and extract the archive.
-   - Place the extracted folder directly into the project root directory and rename it to exactly `SFML-3.0.2` (it should contain `include`, `lib`, etc.).
-   - *Note: Don't forget to copy all the `.dll` files from the `SFML-3.0.2/bin` folder into the project's `bin` folder for the game to run correctly.*
+   - Place the extracted folder into `third_party/` and rename it to `SFML-3.0.2` (`third_party/SFML-3.0.2`, containing `include`, `lib`, `bin`, etc.).
+   - *Note: CMake automatically copies the `.dll` files from `third_party/SFML-3.0.2/bin` into `build/bin` after building on Windows.*
 
-3. **Compile the game using `make`:**
+3. **Compile the game with CMake + Ninja (cross-platform):**
 
    ```bash
-   mingw32-make
+   cmake -B build -G Ninja
+   cmake --build build
    ```
 
-4. **Run the game:**
+4. **Run the game (from project root so `assets/` is found):**
 
    ```bash
-   mingw32-make run
+   ./build/bin/fizz-rush.exe
+   # or double-click run.bat on Windows
    ```
 
 ---
@@ -126,6 +128,7 @@ This project was developed strictly for educational and academic purposes during
 - Sound Effect by [Phurisarah H](https://pixabay.com/users/doubleducks-45864631/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=360379) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=360379)
 - Sound Effect by [Universfield](https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=142334) from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=142334)
 - Sound Effect by [Universfield](https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=229312) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=229312)
+- Sound Effect (Episode 2 Grab Death) by [freesound_community](https://pixabay.com/ru/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=85366) from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=85366)
 - A lot of Sound Effects by [freesound_community](https://pixabay.com/ru/users/freesound_community-46691455) from [Pixabay](https://pixabay.com/sound-effects)
 
 </details>
@@ -205,26 +208,28 @@ Fizz Rush підтримує як клавіатуру, так і геймпад
 1. **Склонуйте репозиторій:**
 
    ```bash
-   git clone https://github.com/your-username/fizz-rush.git
+   git clone https://github.com/iberikofer/fizz-rush.git
    cd fizz-rush
    ```
 
 2. **Завантажте та налаштуйте SFML 3.0.2:**
 
    - Завантажте [SFML 3.0.2 для MinGW](https://www.sfml-dev.org/download/sfml/3.0.2/) та розпакуйте архів.
-   - Помістіть розпаковану папку прямо в кореневу директорію проєкту та перейменуйте її рівно на `SFML-3.0.2` (вона повинна містити `include`, `lib` тощо).
-   - *Примітка: Не забудьте скопіювати всі файли `.dll` з папки `SFML-3.0.2/bin` у папку `bin` вашого проєкту, щоб гра запускалася коректно.*
+   - Помістіть розпаковану папку у `third_party/` та перейменуйте її на `SFML-3.0.2` (`third_party/SFML-3.0.2`, вона має містити `include`, `lib`, `bin` тощо).
+   - *Примітка: на Windows CMake автоматично копіює `.dll` із `third_party/SFML-3.0.2/bin` у `build/bin` після збірки.*
 
-3. **Скомпілюйте гру за допомогою `make`:**
+3. **Скомпілюйте гру за допомогою CMake + Ninja (кросплатформно):**
 
    ```bash
-   mingw32-make
+   cmake -B build -G Ninja
+   cmake --build build
    ```
 
-4. **Запустіть гру:**
+4. **Запустіть гру (з кореня проєкту, щоб знаходилась папка `assets/`):**
 
    ```bash
-   mingw32-make run
+   ./build/bin/fizz-rush.exe
+   # або запустіть run.bat на Windows
    ```
 
 ---
@@ -255,6 +260,7 @@ Fizz Rush підтримує як клавіатуру, так і геймпад
 - Sound Effect by [Phurisarah H](https://pixabay.com/users/doubleducks-45864631/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=360379) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=360379)
 - Sound Effect by [Universfield](https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=142334) from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=142334)
 - Sound Effect by [Universfield](https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=229312) from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=229312)
+- Sound Effect (Episode 2 Grab Death) by [freesound_community](https://pixabay.com/ru/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=85366) from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=85366)
 - A lot of Sound Effects by [freesound_community](https://pixabay.com/ru/users/freesound_community-46691455) from [Pixabay](https://pixabay.com/sound-effects)
 
 </details>
