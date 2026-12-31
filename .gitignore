@@ -1,4 +1,5 @@
 bin/
+build/
 obj/
 *.exe
 *.o
@@ -8,9 +9,8 @@ obj/
 
 .vscode/
 .clangd
-.ai/
 dump/
-SFML-3.0.2/
+third_party/SFML-3.0.2/
 
 .DS_Store
 Thumbs.db
