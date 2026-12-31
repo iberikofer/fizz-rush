@@ -1,4 +1,4 @@
-#include "Logger.hpp"
+#include "core/Logger.hpp"
 #include <chrono>
 #include <ctime>
 #include <filesystem>
@@ -7,12 +7,31 @@
 #include <iostream>
 
 namespace Logger {
+namespace {
 const std::string LOG_FILE = "log.txt";
-const size_t MAX_SIZE = 1024 * 1024; //* 1 MB
+constexpr size_t MAX_SIZE = 1024 * 1024; // 1 MB
+constexpr size_t MAX_RECENT_ENTRIES = 500;
 
 std::ofstream fileStream;
 std::streambuf *coutBuf = nullptr;
 std::streambuf *cerrBuf = nullptr;
+std::vector<LogEntry> recentEntries;
+
+void pushEntry(LogLevel level, const std::string &message) {
+  if (recentEntries.size() >= MAX_RECENT_ENTRIES)
+    recentEntries.erase(recentEntries.begin());
+  recentEntries.push_back({level, message});
+}
+
+void writeFormatted(LogLevel level, const char *prefix,
+                    const std::string &message) {
+  pushEntry(level, message);
+  if (fileStream.is_open()) {
+    fileStream << prefix << message << "\n";
+    fileStream.flush();
+  }
+}
+} // namespace
 
 void init() {
   if (std::filesystem::exists(LOG_FILE) &&
@@ -30,7 +49,6 @@ void init() {
                << "\n";
     fileStream << "========================================\n";
 
-    //? Redirect cout and cerr
     coutBuf = std::cout.rdbuf(fileStream.rdbuf());
     cerrBuf = std::cerr.rdbuf(fileStream.rdbuf());
   }
@@ -41,21 +59,26 @@ void shutdown() {
     std::cout.rdbuf(coutBuf);
   if (cerrBuf)
     std::cerr.rdbuf(cerrBuf);
+  coutBuf = nullptr;
+  cerrBuf = nullptr;
   if (fileStream.is_open())
     fileStream.close();
 }
 
 void log(const std::string &message) {
-  if (fileStream.is_open()) {
-    fileStream << "[INFO] " << message << "\n";
-    fileStream.flush();
-  }
+  writeFormatted(LogLevel::Info, "[INFO] ", message);
+}
+
+void warn(const std::string &message) {
+  writeFormatted(LogLevel::Warn, "[WARN] ", message);
 }
 
 void error(const std::string &message) {
-  if (fileStream.is_open()) {
-    fileStream << "[ERROR] " << message << "\n";
-    fileStream.flush();
-  }
+  writeFormatted(LogLevel::Error, "[ERROR] ", message);
 }
+
+const std::vector<LogEntry> &getRecentEntries() { return recentEntries; }
+
+void clearRecentEntries() { recentEntries.clear(); }
 } // namespace Logger
+
